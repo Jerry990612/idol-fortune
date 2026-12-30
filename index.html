@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>偶像大签 · THE iDOLM@STER 每日抽签</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="brand-badge">THE iDOLM@STER · IDOL FORTUNE</div>
+    <h1 class="site-title">偶像大签</h1>
+    <p class="site-subtitle">制作人，今天为你带来祝福与运势的偶像是——？</p>
+    <div class="header-meta">
+      <span id="fortune-date-badge" class="meta-pill">占卜日：--</span>
+      <span id="countdown-badge" class="meta-pill">距明日 03:00 重置：--</span>
+      <div class="lang-switch" role="group" aria-label="语言显示切换">
+        <button type="button" data-lang="both" class="active">双语</button>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="ja">日文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 抽签面板 -->
+    <section id="draw-panel" class="card draw-card">
+      <div class="step-block">
+        <div class="step-label"><span>STEP 1</span> 输入制作人名</div>
+        <div class="name-input-wrap">
+          <input
+            id="producer-name"
+            type="text"
+            maxlength="10"
+            placeholder="请输入制作人名（最多10字，留空也可抽签）"
+            autocomplete="off"
+          />
+          <span class="name-suffix">P</span>
+        </div>
+      </div>
+
+      <div class="step-block">
+        <div class="step-label"><span>STEP 2</span> 选择要为你占卜的企划卡池</div>
+        <div id="brand-grid" class="brand-grid">
+          <button type="button" class="brand-btn" data-brand="ALL">
+            <span class="brand-dot" style="--dot: linear-gradient(135deg,#ff5c8a,#49a6ff,#ffc93c)"></span>
+            <span class="brand-title">全部偶像</span>
+            <span class="brand-sub">6 大企划 · 333 人</span>
+          </button>
+          <button type="button" class="brand-btn" data-brand="765PRO_ALLSTARS">
+            <span class="brand-dot" style="--dot: #f34f6f"></span>
+            <span class="brand-title">765PRO ALLSTARS</span>
+            <span class="brand-sub">本家 · 13 人</span>
+          </button>
+          <button type="button" class="brand-btn" data-brand="CINDERELLA_GIRLS">
+            <span class="brand-dot" style="--dot: #2681c8"></span>
+            <span class="brand-title">灰姑娘女孩</span>
+            <span class="brand-sub">CINDERELLA GIRLS · 190 人</span>
+          </button>
+          <button type="button" class="brand-btn" data-brand="MILLION_LIVE">
+            <span class="brand-dot" style="--dot: #ffc30b"></span>
+            <span class="brand-title">百万现场！</span>
+            <span class="brand-sub">MILLION LIVE! · 39 人</span>
+          </button>
+          <button type="button" class="brand-btn" data-brand="SideM">
+            <span class="brand-dot" style="--dot: #0fbe94"></span>
+            <span class="brand-title">SideM</span>
+            <span class="brand-sub">315 Production · 49 人</span>
+          </button>
+          <button type="button" class="brand-btn" data-brand="SHINY_COLORS">
+            <span class="brand-dot" style="--dot: #8dbbff"></span>
+            <span class="brand-title">闪耀色彩</span>
+            <span class="brand-sub">SHINY COLORS · 28 人</span>
+          </button>
+          <button type="button" class="brand-btn" data-brand="GAKUEN_IDOLMASTER">
+            <span class="brand-dot" style="--dot: #ff7f32"></span>
+            <span class="brand-title">学园偶像大师</span>
+            <span class="brand-sub">初星学园 · 14 人</span>
+          </button>
+        </div>
+        <p class="rule-note">
+          与官方「アイドル占い」规则一致：<strong>同日、同名、同企划</strong>会得出唯一结果；每天<strong>日本时间 04:00（北京时间 03:00）</strong>自动重置。
+        </p>
+      </div>
+    </section>
+
+    <!-- 揭晓动画层 -->
+    <section id="reveal-overlay" class="reveal-overlay hidden" aria-live="polite">
+      <div class="reveal-inner">
+        <div class="omikuji-cylinder">
+          <div class="cylinder-cap"></div>
+          <div class="cylinder-body">签</div>
+        </div>
+        <p class="reveal-text">正在摇签中，星光聚集……</p>
+      </div>
+    </section>
+
+    <!-- 结果卡片 -->
+    <section id="result-panel" class="card result-card hidden">
+      <div class="result-header">
+        <div>
+          <div id="result-mode-tag" class="result-mode-tag">今日确定签 · 每日 03:00 (CST) 重置</div>
+          <h2 id="result-headline" class="result-headline"></h2>
+        </div>
+        <div id="luck-stamp" class="luck-stamp">大吉</div>
+      </div>
+
+      <div class="result-body">
+        <div class="idol-visual">
+          <div class="visual-frame">
+            <img id="result-image" src="" alt="偶像立绘" />
+          </div>
+          <div id="result-brand-tag" class="visual-brand-tag"></div>
+        </div>
+
+        <div class="idol-info">
+          <div class="name-block">
+            <div id="result-furigana" class="furigana"></div>
+            <div id="result-name-zh" class="name-zh"></div>
+            <div id="result-name-ja" class="name-ja"></div>
+          </div>
+
+          <div class="lucky-row">
+            <div class="lucky-chip">
+              <span class="chip-label">今日运势</span>
+              <span id="lucky-tip" class="chip-value">--</span>
+            </div>
+            <div class="lucky-chip">
+              <span class="chip-label">幸运数字</span>
+              <span id="lucky-number" class="chip-value">--</span>
+            </div>
+            <div class="lucky-chip">
+              <span class="chip-label">幸运颜色</span>
+              <span id="lucky-color" class="chip-value">--</span>
+            </div>
+          </div>
+
+          <div class="quote-box">
+            <div class="quote-label">代表台词 / 寄语</div>
+            <p id="result-quote-zh" class="quote-zh"></p>
+            <p id="result-quote-ja" class="quote-ja"></p>
+          </div>
+
+          <div id="profile-grid" class="profile-grid"></div>
+
+          <div class="result-actions">
+            <button type="button" id="btn-back" class="action-btn secondary">返回选企划</button>
+            <button type="button" id="btn-random" class="action-btn accent">随机再来一签</button>
+            <button type="button" id="btn-copy" class="action-btn primary">复制签文分享</button>
+            <a id="btn-official" class="action-btn ghost" href="#" target="_blank" rel="noopener noreferrer">官方名鉴详情 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section id="history-panel" class="card history-card hidden">
+      <div class="history-header">
+        <h3>最近抽签记录</h3>
+        <button type="button" id="btn-clear-history" class="clear-btn">清空记录</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>本地数据共收录 333 位偶像（6 大主企划去重），双击 <code>index.html</code> 即可离线游玩。</p>
+    <p>角色图像与档案版权归 Bandai Namco Entertainment Inc. 所有，仅作个人娱乐与学习使用。</p>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="idols_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
